@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸运转盘专用-激活码生成器</title>
+    <link rel="icon" href="/img/幸运转盘.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #888;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .duration-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .duration-option {
+            position: relative;
+        }
+
+        .duration-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .duration-option label {
+            display: block;
+            padding: 15px;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .duration-option input:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .duration-option label:hover {
+            border-color: #667eea;
+        }
+
+        .duration-option .duration-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .duration-option .duration-desc {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-copy {
+            background: #f5f5f5;
+            color: #666;
+            padding: 8px 15px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .btn-copy:hover {
+            background: #e0e0e0;
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        .activation-code-display {
+            background: #f5f5f5;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .activation-code {
+            font-family: 'Courier New', monospace;
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            letter-spacing: 2px;
+            word-break: break-all;
+            text-align: center;
+            margin-bottom: 15px;
+            user-select: all;
+        }
+
+        .activation-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .info-item .label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .info-item .value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .history-section {
+            margin-top: 20px;
+        }
+
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .history-item-code {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            font-weight: bold;
+            color: #667eea;
+            user-select: all;
+        }
+
+        .history-item-details {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .message {
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .duration-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .activation-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>幸运转盘专用-激活码生成器</h1>
+            <p>生成激活码</p>
+        </div>
+
+        <div class="card">
+            <h2>生成新激活码</h2>
+
+            <div class="warning">
+                <strong>警告：</strong>请妥善保管生成的激活码，不要泄露给未授权人员。
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <div class="form-group">
+                <label>用户机器码</label>
+                <input type="text" id="machineCode" placeholder="请输入用户的16位机器码" maxlength="16">
+            </div>
+
+            <div class="form-group">
+                <label>有效期选择</label>
+                <div class="duration-options">
+                    <div class="duration-option">
+                        <input type="radio" name="duration" id="d1" value="1" checked>
+                        <label for="d1">
+                            <div class="duration-name">1天</div>
+                            <div class="duration-desc">试用体验</div>
+                        </label>
+                    </div>
+                    <div class="duration-option">
+                        <input type="radio" name="duration" id="d3" value="3">
+                        <label for="d3">
+                            <div class="duration-name">3天</div>
+                            <div class="duration-desc">短期试用</div>
+                        </label>
+                    </div>
+                    <div class="duration-option">
+                        <input type="radio" name="duration" id="d7" value="7">
+                        <label for="d7">
+                            <div class="duration-name">7天</div>
+                            <div class="duration-desc">一周试用</div>
+                        </label>
+                    </div>
+                    <div class="duration-option">
+                        <input type="radio" name="duration" id="d30" value="30">
+                        <label for="d30">
+                            <div class="duration-name">1个月</div>
+                            <div class="duration-desc">30天</div>
+                        </label>
+                    </div>
+                    <div class="duration-option">
+                        <input type="radio" name="duration" id="d90" value="90">
+                        <label for="d90">
+                            <div class="duration-name">3个月</div>
+                            <div class="duration-desc">90天</div>
+                        </label>
+                    </div>
+                    <div class="duration-option">
+                        <input type="radio" name="duration" id="d365" value="365">
+                        <label for="d365">
+                            <div class="duration-name">1年</div>
+                            <div class="duration-desc">365天</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="generateCode()">生成激活码</button>
+
+            <div id="resultSection" class="result-section">
+                <div class="activation-code-display">
+                    <div class="activation-code" id="generatedCode"></div>
+                    <button class="btn btn-copy" onclick="copyCode()">复制激活码</button>
+                </div>
+                <div class="activation-info">
+                    <div class="info-item">
+                        <div class="label">机器码</div>
+                        <div class="value" id="resultMachineCode"></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">有效期</div>
+                        <div class="value" id="resultDuration"></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">激活日期</div>
+                        <div class="value" id="resultCreated"></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">到期日期</div>
+                        <div class="value" id="resultExpiry"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>生成历史</h2>
+            <div id="historyList" class="history-list">
+                <p style="text-align: center; color: #999; padding: 20px;">暂无生成记录</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const generationHistory = [];
+
+        function generateCode() {
+            const machineCode = document.getElementById('machineCode').value.trim().toUpperCase();
+
+            if (!machineCode) {
+                showError('请输入用户机器码');
+                return;
+            }
+
+            if (machineCode.length !== 16) {
+                showError('机器码必须是16位字符');
+                return;
+            }
+
+            const duration = document.querySelector('input[name="duration"]:checked').value;
+            const durationText = {
+                '1': '1天',
+                '3': '3天',
+                '7': '7天',
+                '30': '1个月',
+                '90': '3个月',
+                '365': '1年'
+            }[duration];
+
+            const btn = event.target;
+            btn.innerHTML = '<span class="spinner"></span>生成中...';
+            btn.disabled = true;
+
+            fetch('/api/keygen/generate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    machineCode: machineCode,
+                    durationDays: parseInt(duration)
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    displayResult(data, durationText);
+                    addToHistory(data, durationText);
+                    showSuccess('激活码生成成功！');
+                } else {
+                    showError('生成失败：' + (data.error || '未知错误'));
+                }
+                btn.innerHTML = '生成激活码';
+                btn.disabled = false;
+            })
+            .catch(error => {
+                showError('生成失败：' + error.message);
+                btn.innerHTML = '生成激活码';
+                btn.disabled = false;
+            });
+        }
+
+        function displayResult(data, durationText) {
+            document.getElementById('generatedCode').textContent = data.activationCode;
+            document.getElementById('resultMachineCode').textContent = data.machineCode;
+            document.getElementById('resultDuration').textContent = durationText;
+            document.getElementById('resultCreated').textContent = new Date().toLocaleString('zh-CN');
+            document.getElementById('resultExpiry').textContent = data.expiryDate;
+            document.getElementById('resultSection').classList.add('show');
+        }
+
+        function addToHistory(data, durationText) {
+            generationHistory.unshift({
+                code: data.activationCode,
+                machineCode: data.machineCode,
+                duration: durationText,
+                expiry: data.expiryDate,
+                created: new Date().toLocaleString('zh-CN')
+            });
+
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('historyList');
+
+            if (generationHistory.length === 0) {
+                historyList.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">暂无生成记录</p>';
+                return;
+            }
+
+            historyList.innerHTML = generationHistory.map((item, index) => `
+                <div class="history-item">
+                    <div class="history-item-header">
+                        <div class="history-item-code">${item.code}</div>
+                        <button class="btn btn-copy" onclick="copyHistoryCode(${index})">复制</button>
+                    </div>
+                    <div class="history-item-details">
+                        <span>机器码: ${item.machineCode}</span>
+                        <span>有效期: ${item.duration}</span>
+                        <span>到期: ${item.expiry}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyCode() {
+            const code = document.getElementById('generatedCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                showSuccess('激活码已复制到剪贴板');
+            }).catch(() => {
+                // 降级方案
+                const textarea = document.createElement('textarea');
+                textarea.value = code;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showSuccess('激活码已复制到剪贴板');
+            });
+        }
+
+        function copyHistoryCode(index) {
+            const code = generationHistory[index].code;
+            navigator.clipboard.writeText(code).then(() => {
+                showSuccess('激活码已复制到剪贴板');
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = code;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showSuccess('激活码已复制到剪贴板');
+            });
+        }
+
+        function showError(message) {
+            showMessage(message, 'error');
+        }
+
+        function showSuccess(message) {
+            showMessage(message, 'success');
+        }
+
+        function showMessage(message, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = message;
+            messageEl.className = 'message ' + type + ' show';
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

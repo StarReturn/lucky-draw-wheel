@@ -1,0 +1,25 @@
+{
+  "name": "娱乐转盘",
+  "short_name": "转盘",
+  "description": "娱乐转盘",
+  "display": "fullscreen",
+  "orientation": "any",
+  "start_url": "/",
+  "scope": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#667eea",
+  "icons": [
+    {
+      "src": "/img/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏轮盘</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<h1 id="title">常规绝版叭卦大乱斗</h1>
+<div class="container">
+    <!-- 下拉选择框 -->
+
+    <!-- 轮盘容器 -->
+    <div id="wheelContainer">
+        <canvas id="wheelCanvas" width="500" height="500"></canvas>
+        <svg class="icon" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="70" height="70">
+            <path d="M516.608 0S334.848 752.128 334.848 848.896c0 96.768 79.36 175.104 177.152 175.104s177.152-78.336 177.152-175.104C689.152 752.128 516.608 0 516.608 0z m0 925.184c-39.936 0-72.704-32.256-72.704-71.68s32.768-71.68 72.704-71.68c39.936 0 72.704 32.256 72.704 71.68s-32.768 71.68-72.704 71.68z"
+                  fill="#ffffff"></path>
+        </svg>
+    </div>
+    <div class="s">
+        <!-- 抽奖按钮 -->
+        <button id="spinButton" >启 动</button>
+    </div>
+    <div class="s">
+        <select id="luckSelector" class="dropdown">
+            <option value="10">福气满满</option>
+            <option value="11">欧皇附体</option>
+            <option value="8">好运来袭</option>
+            <option value="6">666</option>
+            <option value="0">我命由我不由天</option>
+        </select>
+    </div>
+
+    <div class="s">
+        <select id="titleSelector" class="dropdown"></select>
+    </div>
+
+    <!-- 弹窗 -->
+    <div id="popup" class="hidden">
+        <div id="popupContent">
+            <p id="resultText"></p>
+            <button id="closePopup">关闭</button>
+        </div>
+    </div>
+</div>
+<script src="../script.js"></script>
+</body>
+</html>

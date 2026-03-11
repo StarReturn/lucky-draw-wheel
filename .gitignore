@@ -1,0 +1,38 @@
+# 依赖目录
+node_modules/
+
+# 构建输出
+build/
+dist/
+
+# 日志文件
+*.log
+npm-debug.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 环境变量
+.env
+.env.local
+
+# 激活数据文件（包含机器码和激活信息）
+.activation.json
+
+# PDF 文件
+*.pdf
+
+# 批处理文件
+*.bat
+
+# 空文件
+nul

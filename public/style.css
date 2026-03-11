@@ -1,0 +1,353 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  -webkit-overflow-scrolling: touch;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: fixed;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  color: #333;
+  overflow: hidden;
+  position: fixed;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50px;
+}
+
+.container h1 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  text-align: center;
+}
+
+#titleSelector {
+  margin-bottom: 20px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  cursor: pointer;
+}
+
+#spinButton {
+  margin-top: 5px;
+  font-size: 30px;
+  cursor: pointer;
+  text-align: center;
+  width: 200px;
+  height: 100px;
+}
+
+#wheelContainer {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+
+  transition: transform 6s ease-out;
+
+}
+
+#popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hidden {
+  display: none;
+}
+
+#popupContent {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  height: 400px;
+  width: 1000px;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  font-size: 80px;
+  margin-top: 20px;
+  text-align: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+#resultText {
+  margin-bottom: 15px;
+}
+
+#closePopup {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.s{
+  display: flex;
+  align-content: center;
+  margin-top: 50px;
+}
+svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  margin-top: -30px;
+}
+#title{
+  text-align: center;
+  margin-top: 20px;
+}
+#luckSelector{
+  height: 100px;
+  width: 200px;
+  font-size: 25px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  text-align: center;
+}
+.custom-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.custom-popup.hidden {
+  display: none;
+}
+
+.custom-popup-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 250px;
+  max-width: 400px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.custom-popup-content p {
+  margin: 15px 0;
+  font-size: 30px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.popup-actions {
+  margin-top: 15px;
+}
+
+.popup-actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #3498db;
+  color: white;
+  cursor: pointer;
+}
+
+.popup-actions button:hover {
+  background-color: #2980b9;
+}
+
+/* ==================== 艺术字提示 ==================== */
+
+.disclaimer-text {
+  margin: 20px auto;
+  padding: 10px 30px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 25px;
+  letter-spacing: 3px;
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  max-width: 300px;
+}
+
+/* ==================== 移动端适配 ==================== */
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  /* 标题远离顶部5% */
+  #title {
+    font-size: 18px;
+    padding: 0 10px;
+    margin: 0 0 5px 0;
+    padding-top: 5vh;
+  }
+
+  /* 其他内容下移5% */
+  .container {
+    padding-top: 10px;
+    padding-bottom: 20px;
+    transform: translateY(5%);
+  }
+
+  /* 转盘容器 - 响应式大小 */
+  #wheelContainer {
+    width: 90vw;
+    height: 90vw;
+    max-width: 350px;
+    max-height: 350px;
+  }
+
+  #wheelCanvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 中间指针图标缩小 */
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  svg {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+  }
+
+  /* 按钮缩小 */
+  #spinButton {
+    font-size: 20px;
+    width: 150px;
+    height: 60px;
+  }
+
+  #titleSelector {
+    font-size: 14px;
+    padding: 8px;
+    width: 90vw;
+    max-width: 300px;
+  }
+
+  .s {
+    margin-top: 30px;
+  }
+
+  /* 弹窗适配 */
+  #popupContent {
+    width: 90%;
+    max-width: 350px;
+    height: auto;
+    min-height: 200px;
+    font-size: 36px;
+    top: 30%;
+  }
+
+  #resultText {
+    font-size: 32px;
+    padding: 20px;
+    word-wrap: break-word;
+  }
+
+  #closePopup {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+
+  /* 自定义弹窗适配 */
+  .custom-popup-content {
+    min-width: 80%;
+    max-width: 320px;
+    padding: 15px 20px;
+  }
+
+  .custom-popup-content p {
+    font-size: 24px;
+  }
+}
+
+/* 超小屏幕适配 */
+@media (max-width: 375px) {
+  #wheelContainer {
+    width: 85vw;
+    height: 85vw;
+  }
+
+  #title {
+    font-size: 16px;
+  }
+
+  #popupContent {
+    font-size: 28px;
+  }
+
+  #resultText {
+    font-size: 24px;
+  }
+}
+
+/* 横屏适配 */
+@media (max-width: 768px) and (orientation: landscape) {
+  .container {
+    padding-top: 10px;
+  }
+
+  #wheelContainer {
+    width: 50vh;
+    height: 50vh;
+    max-width: 300px;
+    max-height: 300px;
+  }
+
+  #spinButton {
+    width: 120px;
+    height: 50px;
+    font-size: 18px;
+  }
+}

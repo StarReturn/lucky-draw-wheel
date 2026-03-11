@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸运转盘-软件激活</title>
+    <link rel="icon" href="/img/幸运转盘.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .machine-code-section {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .machine-code-label {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .machine-code {
+            background: white;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+            letter-spacing: 2px;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .info-text {
+            color: #999;
+            font-size: 12px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading .spinner {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="/img/logo.png" alt="幸运转盘">
+        </div>
+        <h1>幸运转盘-软件激活</h1>
+        <p class="subtitle">请使用激活码激活软件</p>
+
+        <div id="message" class="message"></div>
+
+        <div class="machine-code-section">
+            <div class="machine-code-label">您的机器码（请发送给管理员获取激活码）：</div>
+            <div id="machineCode" class="machine-code">加载中...</div>
+        </div>
+
+        <div class="input-group">
+            <label for="activationCode">请输入激活码</label>
+            <input type="text" id="activationCode" placeholder="XXXXXXX-XXXXXXXXX-XXXXXXXXXXXXX" autocomplete="off">
+        </div>
+
+        <button id="activateBtn" class="btn btn-primary" onclick="activate()">激活软件</button>
+        <button class="btn btn-secondary" onclick="copyMachineCode()">复制机器码</button>
+
+        <div class="info-text">
+            激活说明：<br>
+            1. 请将您的机器码发送给管理员<br>
+            2. 管理员将根据机器码生成激活码<br>
+            3. 输入激活码后点击"激活软件"按钮<br>
+            4. 激活成功后，软件将自动启动
+        </div>
+    </div>
+
+    <script>
+        let machineCode = '';
+
+        // 页面加载时获取机器码
+        window.onload = function() {
+            fetchMachineCode();
+        };
+
+        function fetchMachineCode() {
+            fetch('/api/activation/machine-code')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.machineCode) {
+                        machineCode = data.machineCode;
+                        document.getElementById('machineCode').textContent = machineCode;
+                    } else {
+                        showError('获取机器码失败：' + (data.error || '未知错误'));
+                    }
+                })
+                .catch(error => {
+                    showError('获取机器码失败：' + error.message);
+                });
+        }
+
+        function activate() {
+            const activationCode = document.getElementById('activationCode').value.trim();
+
+            if (!activationCode) {
+                showError('请输入激活码');
+                return;
+            }
+
+            const btn = document.getElementById('activateBtn');
+            btn.innerHTML = '<span class="spinner"></span>激活中...';
+            btn.disabled = true;
+
+            fetch('/api/activation/activate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ activationCode: activationCode })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showSuccess('激活成功！正在启动软件...');
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1500);
+                } else {
+                    showError('激活失败：' + (data.error || '未知错误'));
+                    btn.innerHTML = '激活软件';
+                    btn.disabled = false;
+                }
+            })
+            .catch(error => {
+                showError('激活失败：' + error.message);
+                btn.innerHTML = '激活软件';
+                btn.disabled = false;
+            });
+        }
+
+        function copyMachineCode() {
+            navigator.clipboard.writeText(machineCode).then(() => {
+                showSuccess('机器码已复制到剪贴板');
+            }).catch(() => {
+                // 降级方案
+                const textarea = document.createElement('textarea');
+                textarea.value = machineCode;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showSuccess('机器码已复制到剪贴板');
+            });
+        }
+
+        function showError(message) {
+            showMessage(message, 'error');
+        }
+
+        function showSuccess(message) {
+            showMessage(message, 'success');
+        }
+
+        function showInfo(message) {
+            showMessage(message, 'info');
+        }
+
+        function showMessage(message, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = message;
+            messageEl.className = 'message ' + type;
+            messageEl.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

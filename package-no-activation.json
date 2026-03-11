@@ -1,0 +1,23 @@
+{
+  "name": "roulette-app-no-activation",
+  "version": "1.0.0",
+  "main": "server-free.js",
+  "bin": "server-free.js",
+  "pkg": {
+    "assets": [
+      "public/index.html",
+      "public/admin.html",
+      "public/activation.html",
+      "public/manifest.json",
+      "public/script.js",
+      "public/style.css",
+      "public/img/**/*",
+      "public/js/**/*",
+      "prizes.json"
+    ],
+    "scripts": [
+      "server-free.js"
+    ],
+    "targets": ["node18-win-x64"]
+  }
+}
